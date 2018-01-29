@@ -5,6 +5,18 @@ The Curation Tool is designed to allow biologists familiar with phyloreferences 
  * Phylogenies against which phyloreferences can be resolved, with annotated nodes indicating where the publication thinks the phyloreference should resolve, and
  * Phyloreference definitions, including internal and external specifiers.
 
+## Integration with RegNum
+
+The Curation Tool duplicates some functionality with [RegNum](http://phyloregnum.org/) -- both provide front-ends to databases of phylogenetic clade definitions, both have mechanisms for describing specifiers, and both are intended to be used as a source of clade definitions that could be resolved on a clade. However, there are three important reasons why we may prefer to develop the two tools separately for now:
+
+ 1. RegNum and the Curation Tool have fundamentally different goals; while RegNum is designed primarily to create an index of peer-reviewed and published phylogenetic clade definitions, the Curation Tool is additionally intended to be used to curate phyloreferences that test the boundaries of the specification and to form the basis of future phyloreference development tools. Thus, not every curated phyloreference will need to be added to RegNum and not every published phylogenetic clade definition will need to be curated in the Curation Tool.
+
+ 2. RegNum is based on the PhyloCode, which is a completed standard and has been used to create many clade definitions already. The [Phyloreferencing Specification](https://github.com/phyloref/specification) is still being developed and may change dramatically over the coming months. Keeping the two separate gives us more flexibility to change the Specification, the [Curation Workflow](https://github.com/phyloref/curation-workflow/), and therefore this Curation Tool.
+
+ 3. RegNum does not currently support the upload of phylogenies along with their clade definitions, while the Curation Tool requires it to allow phyloreferences to be tested. While the addition of phylogenies would likely be useful for RegNum, as each clade definition is generally associated with a particular phylogeny, they could more easily facilitate this by including images of phylogenies with highlighted clades, which are already available in most publications that publish clade definitions. By contrast, the Curation Tool requires a phylogeny encoded in a format that can be used in phylogenetic analysis, such as Newick, NEXUS or NeXML.
+
+Based on these points, I argue that we should keep the two tools separate. Instead, [our RegNum-related goals](https://github.com/phyloref/organization/wiki/Project-aims-and-goals) could be better met by developing a separate RegNum-to-Phyloreference web service built within RegNum. This web service would allow clade definitions to be searched for using different criteria, and then be retrieved in the same JSON-based format as used by the Curation Workflow. We could then add support for importing phyloreferences from RegNum into the Curation Tool or any other Phyloreferencing software component using the 
+
 # Expected workflow
 
 I expect users of the Curation Tool will:
@@ -31,6 +43,3 @@ I expect users of the Curation Tool will:
  * Version 0.2: Create a Java server application that can reason over the definitions to resolve phyloreferences on demand.
  * Version 0.3: Add support for NeXML files and reading existing studies from the Curation Workflow.
    * While [libraries to read NeXML files in Javascript](https://github.com/nexml/nexml.js) exist, this might be the point when we need to add a server and allow signed-in users to upload NeXML files, store drafts and maybe even upload files directly to the Curation Workflow.
- * Version 0.4: Integrate with RegNum.
-   * By this point, we might decide not to integrate the Curation Tool into RegNum directly, but to instead build a separate tool that interprets RegNum clade definitions as phyloreferences and executes it against provided phylogenies or against the Open Tree.
-   * If we decide to integrate the Curation Tool with RegNum, this may include importing phylogenetic clade definitions from RegNum and exporting phyloreferences in a format that RegNum could ingest.

@@ -16,10 +16,10 @@ I expect users of the Curation Tool will:
  4. Import one or more Newick phylogenies.
     - *(Version 0.3)* Import phylogenies from NeXML files.
  5. Annotate nodes to identify which nodes each phyloreference is expected to match.
- 6. Define new phyloreferences by providing:
-    - (Required) Internal or external specifiers.
-    - (Optional) Phyloreference label, facilitates testing against annotated nodes.
-    - (Optional) Phylogenetic clade definition.
+ 6. Define new phyloreferences by providing the following information. For now, 
+    - Internal or external specifiers, required for resolving phyloreferences.
+    - Phyloreference label, required for testing against annotated nodes.
+    - Phylogenetic clade definition. Not required by the tool, but a missing clade definition suggests that the author's intentions are unclear, and the software should flag this as invalid.
  7. Export study as JSON document for incorporation into the Curation Workflow.
     - *(Version 0.2)* Resolve phyloreferences on the fly via a server written in Java.
 

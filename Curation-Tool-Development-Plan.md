@@ -19,19 +19,29 @@ Based on these points, I argue that we should keep the two tools separate. Inste
 
 # Expected workflow
 
-I expect users of the Curation Tool will:
+I expect curators who intend to use the Curation Tool will:
 
  1. Navigate to the website.
  2. Start a new study.
     - *(Version 0.3)* Browse through existing studies from the Curation Workflow.
  3. Enter the basic metadata of the study -- which publication it is based on, authors, DOI and so on.
+    - There will be a series of text fields into which this metadata could be filled in.
  4. Import one or more Newick phylogenies.
     - *(Version 0.3)* Import phylogenies from NeXML files.
  5. Annotate nodes to identify which nodes each phyloreference is expected to match.
- 6. Define new phyloreferences by providing the following information. For now, 
-    - Internal or external specifiers, required for resolving phyloreferences.
+    - Click on the node corresponding to the clade, click on a button marked "Annotate with expected matching phyloreference", and enter a name for the expected phyloreference.
+    - There should be a list of all annotated nodes.
+    - When clicking on a node for annotation, the entire clade including terminals should be highlighted.
+ 6. Define new phyloreferences by providing the following information. For now, this includes:
     - Phyloreference label, required for testing against annotated nodes.
-    - Phylogenetic clade definition. Not required by the tool, but a missing clade definition suggests that the author's intentions are unclear, and the software should flag this as invalid.
+      - A warning will be displayed if this label has not been used to annotate a node on the phylogeny, i.e. if this phyloreference is untestable.
+    - Phylogenetic clade definition. 
+       - A warning will be displayed if this is missing, as it suggests that the original author's intentions are unclear.
+    - Internal or external specifiers, required for resolving phyloreferences.
+      - Specifiers are complex, and will probably require a separate dialog box to enter.
+      - This dialog box will include a list of taxonomic units.
+        - For now, each taxonomic unit can either be a scientific name or a specimen identifier.
+      - There should be a "short-cut" mode that allows a taxonomic unit to be created directly from a terminal node in a phylogeny.
  7. Export study as JSON document for incorporation into the Curation Workflow.
     - *(Version 0.2)* Resolve phyloreferences on the fly via a server written in Java.
 

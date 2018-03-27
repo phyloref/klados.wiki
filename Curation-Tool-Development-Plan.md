@@ -51,5 +51,4 @@ I expect curators who intend to use the Curation Tool will:
    * This could be created as a Javascript-only HTML page.
    * I created a non-functional design prototype on [January 2, 2017](http://www.phyloref.org/curation-tool/designs/2018jan2.html).
  * Version 0.2: Create a Java server application that can reason over the definitions to resolve phyloreferences on demand.
- * Version 0.3: Add support for NeXML files and reading existing studies from the Curation Workflow.
-   * While [libraries to read NeXML files in Javascript](https://github.com/nexml/nexml.js) exist, this might be the point when we need to add a server and allow signed-in users to upload NeXML files, store drafts and maybe even upload files directly to the Curation Workflow.
+ * Version 1.0: A fully-documented, well-tested Curation Tool that we can publicly release outside the project.

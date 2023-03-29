@@ -1,0 +1,4 @@
+We currently have a [GitHub Action](https://github.com/phyloref/klados/actions/workflows/test-backend.yml) that regularly tests the Klados backend and makes sure that it is running.
+
+In order to [be notified when this GitHub Action fails](https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/notifications-for-workflow-runs), you need to turn on "Actions: Notifications for workflow runs on repositories set up with GitHub Actions" in your [GitHub Notifications settings](https://github.com/settings/notifications). Unfortunately, this is a GitHub-wide setting. If we want to send out e-mails whenever the backend goes down unrelated to this, we would either need to use a GitHub Action for sending out e-mails (e.g. [Send Email](https://github.com/marketplace/actions/send-email)) or use another service, such as [Pingdom](https://www.pingdom.com/).
+
